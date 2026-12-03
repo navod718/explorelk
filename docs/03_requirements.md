@@ -1,19 +1,48 @@
-# 03 — Preliminary Requirements (Working Notes)
+# 03 — Requirements (Working Notes)
 
-> **Status:** Preliminary working notes (proposed; subject to refinement and lecturer confirmation).
+> **Status:** Refined preliminary requirements for student review (**proposed — not yet implemented**; subject to lecturer confirmation).
 
-## Functional Scope *(Proposed — Not Yet Implemented)*
-- Provide an offline-capable Sri Lankan tourism companion experience (**ExploreLK**).
-- Organize primary user flows around two proposed main navigation tabs.
-- Include at least five independent functional screens to meet coursework expectations.
+## 1. Functional Requirements *(Proposed)*
 
-## Technical & Non-Functional Constraints
-- **Platform:** Android-first target (Visual Studio / Windows desktop target is out of scope).
-- **Offline Capability:** Core tourism companion features should function offline.
-- **Code Quality:** Beginner-friendly, maintainable structure (lightweight MVVM with Provider proposed for later stages).
-- **Version Control:** Private GitHub repository (`main` branch), progressive commits with real dates and accurate authorship, no credentials or sensitive data committed.
-- **Academic Integrity:** Accurate attribution of AI assistance and contributor work; no fabricated history or results.
+### FR1 — Destination Catalogue & Discovery (Explore Screen)
+- Display a curated list/grid of Sri Lankan tourist destinations using locally bundled, appropriately licensed images.
+- Support real-time keyword search (by destination name or location).
+- Support category filtering (e.g., All, Beach, Heritage, Nature, Hill Country).
+- Tapping a destination opens **Destination Details**.
 
-## Open Requirements Questions
-- Exact screen breakdown and feature scope for the five independent functional screens (pending lecturer confirmation).
-- Whether Firebase features (if added later) require specific offline fallback behavior or API documentation.
+### FR2 — Destination Details & Saving (Destination Details Screen)
+- Display destination photograph, name, location, category, and description.
+- Allow the user to save the destination into **My Places** (avoiding accidental duplicate saves or clearly indicating if already saved).
+
+### FR3 — Personal Saved Places Management (My Places Screen)
+- Display the user's personal saved destinations.
+- Filter saved destinations by visit status (All, Visited, To Visit).
+- Allow toggling visit status, opening the edit form, or deleting a saved place (with confirmation).
+- Provide navigation to **Add/Edit Place** (create mode) and **Travel Summary**.
+
+### FR4 — Create & Update Personal Places (Add/Edit Place Screen)
+- Provide a reusable form for both adding a new personal place and editing an existing saved place.
+- Fields: Name (required), Location (required), Category (required selection), Personal Notes (optional/length-bounded), Visit Status (Visited / To Visit).
+- Validate required fields and display clear inline validation messages.
+
+### FR5 — Travel Progress & Category Summary (Travel Summary Screen)
+- Display total saved destinations, visited count, and remaining (to-visit) count.
+- Display a simple progress indicator (e.g., linear progress bar showing visited / total).
+- Display a breakdown of saved destinations by category.
+
+### FR6 — Offline Persistence & Sync Feedback
+- Allow reading and writing personal saved places while offline using Firestore's local cache.
+- Display clear feedback when changes are saved locally / pending cloud synchronization.
+
+## 2. Non-Functional Requirements *(Proposed)*
+- **NFR1 — Platform & Performance:** Target Android mobile devices; avoid custom animations and heavy dependencies to keep the app responsive and beginner-friendly.
+- **NFR2 — Usability & Accessibility:** Material 3 light theme with accessible text contrast, consistent spacing, and clear loading, empty, and error states.
+- **NFR3 — Maintainability:** Clear separation of concerns (Views, ViewModels, Repositories, Models) so a Flutter beginner can understand and extend the code.
+- **NFR4 — Security & Privacy:** No hardcoded secrets; user-scoped Firestore security rules; no personal student IDs or credentials stored in the repository.
+- **NFR5 — Academic Integrity & Version Control:** Progressive Git commits with accurate authorship and transparent AI assistance logs.
+
+## 3. Unresolved Questions (Lecturer Confirmation Pending)
+- Exact boundaries for permitted AI and friend assistance.
+- Whether the proposed five-screen structure (with unified Add/Edit Place + Travel Summary) satisfies the coursework brief.
+- Expected level of API / code documentation.
+- Whether an additional ZIP submission is required alongside the repository/report.
