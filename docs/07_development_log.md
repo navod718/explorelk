@@ -26,3 +26,8 @@
 - Planned beginner-friendly lightweight MVVM + Provider + Repository architecture and `users/{uid}/places/{placeId}` Firestore schema with offline persistence.
 - Drafted `04_ui_ux_design.md`, `05_architecture.md`, `06_database_design.md`, and `08_testing.md`, and updated `02_project_proposal.md` and `03_requirements.md`.
 - **No application code, packages, or Firebase configuration were modified in this stage.**
+
+## 2026-12-04 — Application Foundation Step 1: Material 3 Theme (PROMPT 03)
+- Contributor created `lib/theme/app_theme.dart` with the ExploreLK Material 3 light theme (`#125D4D`, `#A6D4A7`, `#EFC477`, `#F9FAF6`, `#193C30`) and rounded `CardThemeData`.
+- Contributor updated `MaterialApp` in `lib/main.dart` to use `AppTheme.lightTheme` and `title: 'ExploreLK'`.
+- Verified with `flutter analyze` (No issues found, 3.7s), Android debug build (22.3s), APK install & launch on `emulator-5554`, and manual counter test (0 to 27).

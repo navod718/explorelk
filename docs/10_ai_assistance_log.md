@@ -23,3 +23,12 @@
   - Preparing working documentation files (`02`–`08`, `10`) for student review.
 - **Contributor Actions (Navod):**
   - Reviewing design choices, confirming scope/palette/architecture preferences, and providing explicit approval before documentation commits or code implementation begin.
+
+## 2026-12-04 — Application Foundation Step 1 (PROMPT 03)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Explaining `AppTheme`, `ThemeData`, `ColorScheme.light`, and `MaterialApp` theming concepts and providing a starter snippet.
+  - Reviewing the student's Step 1 implementation.
+- **Contributor Actions (Navod):**
+  - Manually created `lib/theme/app_theme.dart` and updated `lib/main.dart`.
+  - Ran `flutter analyze`, built and launched on `emulator-5554`, visually verified the theme, and manually tested the starter counter.
