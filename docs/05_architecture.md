@@ -1,6 +1,6 @@
 # 05 — Architecture Plan (Working Notes)
 
-> **Status:** Proposed beginner-friendly architecture for student review (**not yet implemented**).
+> **Status:** Foundation folders (`lib/theme/`, `lib/screens/`) are implemented with temporary placeholder screens; **`models/`, `data/`, `services/`, `repositories/`, `viewmodels/`, and `widgets/` are not yet implemented**.
 
 ## 1. Architectural Pattern: Lightweight MVVM + Repository
 We avoid complex enterprise patterns (such as BLoC/Clean Architecture with dozens of boilerplate files) and use a simple, readable 4-part separation:

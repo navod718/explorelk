@@ -32,3 +32,23 @@
 - **Contributor Actions (Navod):**
   - Manually created `lib/theme/app_theme.dart` and updated `lib/main.dart`.
   - Ran `flutter analyze`, built and launched on `emulator-5554`, visually verified the theme, and manually tested the starter counter.
+
+## 2026-12-04 — Application Foundation Step 2 (PROMPT 03)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Explaining `StatefulWidget`, `State`, `setState`, `Scaffold`, `NavigationBar`, and `NavigationDestination` and providing step-by-step guidance.
+  - Reviewing Step 2 code and recording verification results.
+- **Contributor Actions (Navod):**
+  - Manually created `lib/screens/home_shell.dart` and updated `lib/main.dart` to connect `HomeShell`.
+  - Ran `flutter analyze`, built and launched on `emulator-5554`, and manually verified tab switching and layout.
+
+## 2026-12-04 — Application Foundation Step 3: Screen Foundations & Testing (PROMPT 03)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Guiding creation of the five screen foundation files and `Navigator.push` preview routes one action at a time.
+  - Reviewing each file and recording manual verification results.
+- **Contributor Actions (Navod):**
+  - Manually created `destination_details_screen.dart`, `add_edit_place_screen.dart`, `travel_summary_screen.dart`, `explore_screen.dart`, and `my_places_screen.dart`, and connected them in `home_shell.dart`.
+  - Replaced `test/widget_test.dart` with navigation tests (`2/2 passed`) and ran `flutter analyze` and manual `emulator-5554` verification across all 5 screens and back navigation.
+- **Additional AI Assistance (Final Foundation Review):**
+  - Provided navigation test code and explanations for `test/widget_test.dart`, reviewed all 9 Dart files, and updated working documentation (`04`, `05`, `07`, `08`, `09`, `10`) for contributor review prior to committing/pushing.

@@ -15,3 +15,7 @@
 ## Non-Blocking Observation: Visual Studio Warning in `flutter doctor`
 - **Observation:** `flutter doctor` reports Visual Studio is not installed (needed only for Windows desktop builds).
 - **Action:** Ignored, as the coursework target platform is Android.
+
+## Observation 3: `package:material_ui/material_ui.dart` in Flutter 3.50.0
+- **Observation:** Flutter 3.50.0 starter templates import `package:material_ui/material_ui.dart` (`material_ui: ^1.1.0` in `pubspec.yaml`).
+- **Action:** Verified against official documentation and retained across all foundation files instead of downgrading or migrating.

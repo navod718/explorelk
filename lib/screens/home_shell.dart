@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:explorelk/screens/explore_screen.dart';
+import 'package:explorelk/screens/my_places_screen.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -11,8 +13,8 @@ class _HomeShellState extends State<HomeShell> {
   int _selectedIndex = 0;
 
   static const List<Widget> _screens = [
-    Center(child: Text('Explore Tab (Placeholder)')),
-    Center(child: Text('My Places Tab (Placeholder)')),
+    ExploreScreen(),
+    MyPlacesScreen(),
   ];
 
   @override

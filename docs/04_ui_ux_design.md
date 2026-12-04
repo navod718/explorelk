@@ -1,6 +1,6 @@
 # 04 — UI/UX Design (Working Notes)
 
-> **Status:** Proposed UI/UX plan for student review (**not yet implemented**).
+> **Status:** Foundation theme and navigation shells (`AppTheme`, `HomeShell`, and 5 temporary placeholder screens) are implemented; **destination catalogue UI, `DestinationCard`, forms, summary widgets, and images are not yet implemented**.
 
 ## 1. Visual Style & Theme
 - **Design System:** Material 3, Light Theme only.

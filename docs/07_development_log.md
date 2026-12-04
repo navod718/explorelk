@@ -31,3 +31,21 @@
 - Contributor created `lib/theme/app_theme.dart` with the ExploreLK Material 3 light theme (`#125D4D`, `#A6D4A7`, `#EFC477`, `#F9FAF6`, `#193C30`) and rounded `CardThemeData`.
 - Contributor updated `MaterialApp` in `lib/main.dart` to use `AppTheme.lightTheme` and `title: 'ExploreLK'`.
 - Verified with `flutter analyze` (No issues found, 3.7s), Android debug build (22.3s), APK install & launch on `emulator-5554`, and manual counter test (0 to 27).
+
+## 2026-12-04 — Application Foundation Step 2: Two-Tab Navigation Shell (PROMPT 03)
+- Contributor created `lib/screens/home_shell.dart` with `HomeShell` (`StatefulWidget`, `NavigationBar` with `Explore` and `My Places` tabs).
+- Contributor connected `HomeShell` as `home` in `lib/main.dart` and removed the default starter counter code.
+- Verified with `flutter analyze` (No issues found, 2.0s), Android debug build (22.3s), APK install (2,802ms), launch on `emulator-5554`, manual tab switching (`Explore` ↔ `My Places`), heading/indicator updates, and no layout overflow.
+
+## 2026-12-04 — Application Foundation Step 3: Five Screen Foundations & Routes (PROMPT 03)
+- Contributor created placeholder foundations for all five planned screens:
+  - `lib/screens/destination_details_screen.dart`
+  - `lib/screens/add_edit_place_screen.dart`
+  - `lib/screens/travel_summary_screen.dart`
+  - `lib/screens/explore_screen.dart`
+  - `lib/screens/my_places_screen.dart`
+- Contributor connected `ExploreScreen` and `MyPlacesScreen` in `lib/screens/home_shell.dart` and wired `Navigator.push` preview routes to the three secondary screens.
+- Verified with `flutter analyze` (No issues found, 59.4s), Android debug build (30s), APK install (1,481ms), and manual emulator testing across all 5 screens and back navigation.
+- Contributor replaced the starter counter test in `test/widget_test.dart` with 2 automated navigation widget tests (`Bottom navigation switches between Explore and My Places` and `Secondary preview routes open and return`).
+- Final foundation verification: `flutter analyze` passed (`No issues found!`, `1.2s`) and `flutter test` passed (`2/2 All tests passed!`).
+- Note: Local branch `main` includes two local commits ahead of `origin/main` (`dabb115` at `2026-12-04 07:45:12 +0530` — `feat: initialize Flutter app theme and core documentation files`, and `3eec0e5` at `2026-12-04 07:54:59 +0530` — `feat: add HomeShell screen with bottom navigation bar`, both authored/committed as `Navod <navoddaham718@gmail.com>`). Their exact trigger (IDE vs CLI) is not recorded in Git metadata, and their contents match the Step 1–2 work. Remaining foundation changes are unstaged/untracked awaiting contributor approval.
