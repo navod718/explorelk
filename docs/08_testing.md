@@ -6,13 +6,17 @@
 - **Directly Executed Automated Tests (`test/widget_test.dart`):** **2/2 passed** (`flutter test`):
   1. `Bottom navigation switches between Explore and My Places`
   2. `Secondary preview routes open and return`
-- **Directly Executed Static Analysis (`flutter analyze`):** **No issues found** (`1.2s` on final foundation).
-- **User-Confirmed Manual Emulator Verification (`emulator-5554`):**
-  - App launched cleanly (`30s` debug build, `1,481ms` APK install); `Explore` selected by default.
-  - `Explore` ↔ `My Places` tab switching passed; screen headings and selected tab indicators updated properly with no layout overflow.
-  - Secondary preview route navigation and back return passed for `Destination Details`, `Add Place`, and `Travel Summary`.
-- **Evidence Stored in Repository:** Source code, `test/widget_test.dart`, and documentation logs only. Emulator screenshots were shared externally with ChatGPT during testing and are **not** saved inside the local repository.
-- **Not Yet Implemented / Not Tested:** Destination catalogue, CRUD operations, Firebase integration, and offline sync have **not** been tested yet.
+- **Directly Executed Terminal Results (`test/widget_test.dart`):** **5/5 passed** (`flutter test`):
+  1. `Default Explore screen displays destination catalogue`
+  2. `Case-insensitive search filters destinations`
+  3. `Category filtering and combined search with empty state work`
+  4. `Destination Details opens and returns to Explore`
+  5. `Bottom navigation and My Places preview routes work`
+- **Directly Executed Static Analysis (`flutter analyze`):** **No issues found** (`1.4s` on final PROMPT 04 code).
+- **Manual Emulator Verification (`emulator-5554`, PROMPT 04):**
+  - *Screenshot-supported (external screenshots shared during testing; not saved inside local repository):* App launched, all 8 destination cards and photos displayed, horizontal category scroll and all 5 category filters worked, case-insensitive search (`sigiriya`), combined filter (`Heritage` + `galle`), empty state (`Heritage` + `mirissa`), `Yala National Park`, `Gregory Lake`, and `Dambulla Cave Temple` details displayed, and offline Airplane-mode restart + `Yala National Park` details + catalogue photos worked.
+  - *User-confirmed manual results:* Remaining 5 destination details screens, back navigation, offline location search, offline category filtering, and restoring internet connection worked.
+- **Not Yet Implemented / Not Tested:** Cloud Firestore CRUD operations, Firebase Auth, and Firestore offline synchronization have **not** been tested yet.
 
 ## 2. Planned Unit Tests *(To Be Written During Implementation)*
 - **Models (`SavedPlace`, `Destination`):**

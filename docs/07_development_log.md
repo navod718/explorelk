@@ -48,4 +48,30 @@
 - Verified with `flutter analyze` (No issues found, 59.4s), Android debug build (30s), APK install (1,481ms), and manual emulator testing across all 5 screens and back navigation.
 - Contributor replaced the starter counter test in `test/widget_test.dart` with 2 automated navigation widget tests (`Bottom navigation switches between Explore and My Places` and `Secondary preview routes open and return`).
 - Final foundation verification: `flutter analyze` passed (`No issues found!`, `1.2s`) and `flutter test` passed (`2/2 All tests passed!`).
-- Note: Local branch `main` includes two local commits ahead of `origin/main` (`dabb115` at `2026-12-04 07:45:12 +0530` — `feat: initialize Flutter app theme and core documentation files`, and `3eec0e5` at `2026-12-04 07:54:59 +0530` — `feat: add HomeShell screen with bottom navigation bar`, both authored/committed as `Navod <navoddaham718@gmail.com>`). Their exact trigger (IDE vs CLI) is not recorded in Git metadata, and their contents match the Step 1–2 work. Remaining foundation changes are unstaged/untracked awaiting contributor approval.
+- Note: Local branch `main` includes two local commits ahead of `origin/main` (`dabb115` at `2026-12-04 07:45:12 +0530` — `feat: initialize Flutter app theme and core documentation files`, and `3eec0e5` at `2026-12-04 07:54:59 +0530` — `feat: add HomeShell screen with bottom navigation bar`, both authored/committed as `Navod <navoddaham718@gmail.com>`). Their exact trigger (IDE vs CLI) is not recorded in Git metadata, and their contents match the Step 1–2 work. Remaining foundation changes were committed and pushed in `ee14022`.
+
+## 2026-12-04 — Destination Catalogue Step 1: Destination Model (PROMPT 04)
+- Contributor created `lib/models/destination.dart` with immutable `final` fields (`id`, `name`, `location`, `category`, `description`, `imageAsset`) and a `const` constructor.
+- Verified with `flutter analyze` (`No issues found`, `1.3s`).
+
+## 2026-12-04 — Destination Catalogue Step 2: Local Catalogue Data (PROMPT 04)
+- Contributor created `lib/data/destinations_data.dart` with `destinationCategories` and 8 Sri Lankan `Destination` entries (`sigiriya`, `nine_arch_bridge`, `galle_fort`, `mirissa_beach`, `temple_of_the_tooth`, `yala_national_park`, `gregory_lake`, `dambulla_cave_temple`).
+- Noted that descriptions were shortened and some location labels simplified (e.g., `Matale`, `Mirissa`) with ChatGPT assistance.
+- Verified with `flutter analyze` (`No issues found`, `1.3s`).
+
+## 2026-12-04 — Destination Catalogue Step 3: Licensed Images & Asset Registration (PROMPT 04)
+- Contributor downloaded all 8 verified Wikimedia Commons images into `assets/images/` (~2.15 MB total) and verified image readability and dimensions (`960px` width).
+- Contributor registered `assets/images/` in `pubspec.yaml` (preserving existing dependencies/constraints and simplifying comments) and ran `flutter pub get` successfully.
+- Image attribution details recorded in `docs/11_image_attributions.md`.
+- Note: On-screen image rendering and offline catalogue browsing are not yet tested (UI implementation starts in Step 4).
+
+## 2026-12-06 — Destination Catalogue Step 4: DestinationCard Widget (PROMPT 04)
+- Contributor created `lib/widgets/destination_card.dart` (`StatelessWidget`) displaying an `80x80` rounded `Image.asset` thumbnail, destination name, location, category, and chevron icon inside a `Card` + `InkWell`.
+- Verified with `flutter analyze` (`No issues found`, `18.8s`). Flutter upgrade notification was ignored.
+
+## 2026-12-06 — Destination Catalogue Steps 5–6: Explore & Details Screens (PROMPT 04)
+- Contributor updated `lib/screens/destination_details_screen.dart` to accept `required Destination destination` and display its photo, category chip, name, location, and description (with no fake Save button).
+- Contributor updated `lib/screens/explore_screen.dart` (`StatefulWidget`) with `TextField` search (case-insensitive), horizontal `ChoiceChip` category filters, combined search + category filtering, `ListView.builder` of `DestinationCard` widgets, `'No destinations found'` empty state, and `Navigator.push` to `DestinationDetailsScreen`.
+- Verified with `flutter analyze` (`No issues found`, `2.1s`) and online + Airplane-mode offline manual testing on `emulator-5554`.
+- Contributor updated `test/widget_test.dart` with 5 automated tests covering default Explore catalogue, case-insensitive search, category filtering + combined search + empty state, Destination Details + back navigation, and bottom navigation + My Places preview routes.
+- Final PROMPT 04 verification: `flutter test` (`5/5 All tests passed!`) and `flutter analyze` (`No issues found!`, `1.4s`).

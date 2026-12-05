@@ -1,18 +1,18 @@
 # 03 — Requirements (Working Notes)
 
-> **Status:** Refined preliminary requirements for student review (**proposed — not yet implemented**; subject to lecturer confirmation).
+> **Status:** Working requirements for student review (**FR1 implemented**; **FR2 partially implemented** — details view ready, saving deferred; **FR3–FR6 proposed — not yet implemented**; subject to lecturer confirmation).
 
-## 1. Functional Requirements *(Proposed)*
+## 1. Functional Requirements
 
-### FR1 — Destination Catalogue & Discovery (Explore Screen)
-- Display a curated list/grid of Sri Lankan tourist destinations using locally bundled, appropriately licensed images.
-- Support real-time keyword search (by destination name or location).
-- Support category filtering (e.g., All, Beach, Heritage, Nature, Hill Country).
+### FR1 — Destination Catalogue & Discovery (Explore Screen) *(Implemented)*
+- Display a curated list of 8 Sri Lankan tourist destinations using locally bundled, appropriately licensed images (`assets/images/`).
+- Support real-time case-insensitive keyword search (by destination name or location).
+- Support category filtering (`All`, `Heritage`, `Culture`, `Nature`, `Beach`, `Wildlife`).
 - Tapping a destination opens **Destination Details**.
 
-### FR2 — Destination Details & Saving (Destination Details Screen)
-- Display destination photograph, name, location, category, and description.
-- Allow the user to save the destination into **My Places** (avoiding accidental duplicate saves or clearly indicating if already saved).
+### FR2 — Destination Details & Saving (Destination Details Screen) *(Partially Implemented)*
+- Display destination photograph, name, location, category, and description. *(Implemented)*
+- Allow the user to save the destination into **My Places** (avoiding accidental duplicate saves or clearly indicating if already saved). *(Proposed — not yet implemented)*
 
 ### FR3 — Personal Saved Places Management (My Places Screen)
 - Display the user's personal saved destinations.

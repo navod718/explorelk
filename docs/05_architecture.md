@@ -1,6 +1,6 @@
 # 05 — Architecture Plan (Working Notes)
 
-> **Status:** Foundation folders (`lib/theme/`, `lib/screens/`) are implemented with temporary placeholder screens; **`models/`, `data/`, `services/`, `repositories/`, `viewmodels/`, and `widgets/` are not yet implemented**.
+> **Status:** `lib/theme/`, `lib/screens/`, `lib/models/destination.dart`, `lib/data/destinations_data.dart`, and `lib/widgets/destination_card.dart` are implemented (`ExploreScreen` uses local `StatefulWidget` state for now); **`SavedPlace`, `services/`, `repositories/`, and `viewmodels/` (`Provider`) are not yet implemented**.
 
 ## 1. Architectural Pattern: Lightweight MVVM + Repository
 We avoid complex enterprise patterns (such as BLoC/Clean Architecture with dozens of boilerplate files) and use a simple, readable 4-part separation:

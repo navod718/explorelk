@@ -19,3 +19,7 @@
 ## Observation 3: `package:material_ui/material_ui.dart` in Flutter 3.50.0
 - **Observation:** Flutter 3.50.0 starter templates import `package:material_ui/material_ui.dart` (`material_ui: ^1.1.0` in `pubspec.yaml`).
 - **Action:** Verified against official documentation and retained across all foundation files instead of downgrading or migrating.
+
+## Observation 4: Flutter Upgrade Notification (PROMPT 04)
+- **Observation:** A Flutter SDK upgrade notification appeared during Step 4 (`flutter analyze`).
+- **Action:** Ignored per project constraints; Flutter `3.50.0` and Dart `3.14.0` were retained without upgrading.

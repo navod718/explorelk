@@ -1,6 +1,6 @@
 # 04 — UI/UX Design (Working Notes)
 
-> **Status:** Foundation theme and navigation shells (`AppTheme`, `HomeShell`, and 5 temporary placeholder screens) are implemented; **destination catalogue UI, `DestinationCard`, forms, summary widgets, and images are not yet implemented**.
+> **Status:** Theme, 2-tab `HomeShell`, `DestinationCard`, `ExploreScreen`, `DestinationDetailsScreen`, and 8 licensed local images (`assets/images/`) are implemented; **`MyPlacesScreen`, `AddEditPlaceScreen`, and `TravelSummaryScreen` remain temporary placeholders**.
 
 ## 1. Visual Style & Theme
 - **Design System:** Material 3, Light Theme only.

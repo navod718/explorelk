@@ -51,4 +51,32 @@
   - Manually created `destination_details_screen.dart`, `add_edit_place_screen.dart`, `travel_summary_screen.dart`, `explore_screen.dart`, and `my_places_screen.dart`, and connected them in `home_shell.dart`.
   - Replaced `test/widget_test.dart` with navigation tests (`2/2 passed`) and ran `flutter analyze` and manual `emulator-5554` verification across all 5 screens and back navigation.
 - **Additional AI Assistance (Final Foundation Review):**
-  - Provided navigation test code and explanations for `test/widget_test.dart`, reviewed all 9 Dart files, and updated working documentation (`04`, `05`, `07`, `08`, `09`, `10`) for contributor review prior to committing/pushing.
+  - Provided navigation test code and explanations for `test/widget_test.dart`, reviewed all 9 Dart files, and updated working documentation (`04`, `05`, `07`, `08`, `09`, `10`) for contributor review prior to committing/pushing (`ee14022`).
+
+## 2026-12-04 — Destination Catalogue Step 1 (PROMPT 04)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Explaining Dart classes, `final` fields, `const` constructors, and immutable objects; reviewing `lib/models/destination.dart`.
+- **Contributor Actions (Navod):**
+  - Manually created `lib/models/destination.dart` and verified with `flutter analyze` (`No issues found`, `1.3s`).
+
+## 2026-12-04 — Destination Catalogue Step 2 & Step 3 Prep (PROMPT 04)
+- **Tools:** ChatGPT (shortened catalogue descriptions/location labels); Google Antigravity IDE AI Assistant (verifying tourism facts, querying Wikimedia Commons API/web for CC-licensed image metadata, creating `docs/11_image_attributions.md`).
+- **Contributor Actions (Navod):**
+  - Manually created `lib/data/destinations_data.dart` and verified with `flutter analyze` (`No issues found`, `1.3s`).
+  - Downloaded all 8 verified images into `assets/images/`, verified dimensions/readability, registered `assets/images/` in `pubspec.yaml`, and ran `flutter pub get`.
+
+## 2026-12-06 — Destination Catalogue Step 4 (PROMPT 04)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Explaining `Card`, `InkWell`, `ClipRRect`, `Image.asset`, `Expanded`, and `VoidCallback`; reviewing `lib/widgets/destination_card.dart`.
+- **Contributor Actions (Navod):**
+  - Manually created `lib/widgets/destination_card.dart` and verified with `flutter analyze` (`No issues found`, `18.8s`).
+
+## 2026-12-06 — Destination Catalogue Steps 5–7 (PROMPT 04)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Guiding coordinated updates to `destination_details_screen.dart` and `explore_screen.dart`, reviewing implemented files, updating logs, and providing `test/widget_test.dart` catalogue/navigation tests.
+- **Contributor Actions (Navod):**
+  - Manually implemented `destination_details_screen.dart` and `explore_screen.dart`, ran `flutter analyze` (`2.1s`, no issues), and executed online + Airplane-mode offline manual testing on `emulator-5554`.
+  - Replaced `test/widget_test.dart` with 5 catalogue/navigation tests (`5/5 passed`), ran final `flutter analyze` (`No issues found`), and reviewed documentation updates prior to commit approval.
