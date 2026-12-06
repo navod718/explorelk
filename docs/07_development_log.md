@@ -75,3 +75,11 @@
 - Verified with `flutter analyze` (`No issues found`, `2.1s`) and online + Airplane-mode offline manual testing on `emulator-5554`.
 - Contributor updated `test/widget_test.dart` with 5 automated tests covering default Explore catalogue, case-insensitive search, category filtering + combined search + empty state, Destination Details + back navigation, and bottom navigation + My Places preview routes.
 - Final PROMPT 04 verification: `flutter test` (`5/5 All tests passed!`) and `flutter analyze` (`No issues found!`, `1.4s`).
+
+## 2026-12-06 — Personal Saved Places & State Management (PROMPT 05 Milestones A–C)
+- **Milestone A:** Added `provider: ^6.1.5+1` in `pubspec.yaml`, created `lib/models/saved_place.dart` and `lib/viewmodels/my_places_viewmodel.dart` (temporary non-persistent in-memory storage until Firestore is connected), and wired `ChangeNotifierProvider` in `lib/main.dart`. Verified `flutter analyze` (`2.1s`, 0 issues) and `flutter test` (`5/5 passed`).
+- **Milestone B:** Replaced `lib/screens/add_edit_place_screen.dart` (reusable validated form with prepopulation in edit mode) and `lib/screens/my_places_screen.dart` (empty state, `Add Place`, `Travel Summary` button, visited `Checkbox`, edit, delete with `AlertDialog` confirmation). Verified `flutter analyze` (`1.8s`, 0 issues).
+- **Milestone C:** Updated `lib/screens/destination_details_screen.dart` with `Save Place` button connected to `MyPlacesViewModel.saveFromDestination` and duplicate-save prevention (`Saved` disabled state). Verified `flutter analyze` (`2.4s`, 0 issues) and manual emulator tests.
+- **Note:** `TravelSummaryScreen` remains a temporary placeholder.
+- **Milestone D:** Contributor updated `test/widget_test.dart` with 8 automated tests covering Explore catalogue/filters/details, My Places empty state, Travel Summary route, Add/Edit validation, CRUD flows, and duplicate-save prevention.
+- **Final PROMPT 05 Verification:** `flutter test` passed (`8/8`, `6s`) and `flutter analyze` passed (`No issues found`, `45.9s`).

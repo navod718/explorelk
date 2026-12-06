@@ -1,6 +1,6 @@
 # 03 — Requirements (Working Notes)
 
-> **Status:** Working requirements for student review (**FR1 implemented**; **FR2 partially implemented** — details view ready, saving deferred; **FR3–FR6 proposed — not yet implemented**; subject to lecturer confirmation).
+> **Status:** Working requirements for student review (**FR1–FR4 implemented in-memory**; **FR5–FR6 and Firestore persistence proposed — not yet implemented**; subject to lecturer confirmation).
 
 ## 1. Functional Requirements
 
@@ -10,17 +10,17 @@
 - Support category filtering (`All`, `Heritage`, `Culture`, `Nature`, `Beach`, `Wildlife`).
 - Tapping a destination opens **Destination Details**.
 
-### FR2 — Destination Details & Saving (Destination Details Screen) *(Partially Implemented)*
-- Display destination photograph, name, location, category, and description. *(Implemented)*
-- Allow the user to save the destination into **My Places** (avoiding accidental duplicate saves or clearly indicating if already saved). *(Proposed — not yet implemented)*
+### FR2 — Destination Details & Saving (Destination Details Screen) *(Implemented In-Memory)*
+- Display destination photograph, name, location, category, and description.
+- Allow the user to save the destination into **My Places** via `MyPlacesViewModel` (preventing duplicate catalogue saves and disabling the button as `Saved`).
 
-### FR3 — Personal Saved Places Management (My Places Screen)
+### FR3 — Personal Saved Places Management (My Places Screen) *(Implemented In-Memory; Visit-Status Filter Deferred)*
 - Display the user's personal saved destinations.
-- Filter saved destinations by visit status (All, Visited, To Visit).
 - Allow toggling visit status, opening the edit form, or deleting a saved place (with confirmation).
 - Provide navigation to **Add/Edit Place** (create mode) and **Travel Summary**.
+- Filter saved destinations by visit status (All, Visited, To Visit). *(Proposed — not yet implemented)*
 
-### FR4 — Create & Update Personal Places (Add/Edit Place Screen)
+### FR4 — Create & Update Personal Places (Add/Edit Place Screen) *(Implemented In-Memory)*
 - Provide a reusable form for both adding a new personal place and editing an existing saved place.
 - Fields: Name (required), Location (required), Category (required selection), Personal Notes (optional/length-bounded), Visit Status (Visited / To Visit).
 - Validate required fields and display clear inline validation messages.

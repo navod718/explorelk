@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:explorelk/models/destination.dart';
+import 'package:explorelk/viewmodels/my_places_viewmodel.dart';
 
 class DestinationDetailsScreen extends StatelessWidget {
   const DestinationDetailsScreen({
@@ -13,6 +15,9 @@ class DestinationDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isSaved = context
+        .watch<MyPlacesViewModel>()
+        .isDestinationSaved(destination.id);
 
     return Scaffold(
       appBar: AppBar(
@@ -67,6 +72,32 @@ class DestinationDetailsScreen extends StatelessWidget {
                   Text(
                     destination.description,
                     style: textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: isSaved
+                          ? null
+                          : () {
+                              final saved = context
+                                  .read<MyPlacesViewModel>()
+                                  .saveFromDestination(destination);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    saved
+                                        ? 'Saved to My Places'
+                                        : 'Already saved in My Places',
+                                  ),
+                                ),
+                              );
+                            },
+                      icon: Icon(
+                        isSaved ? Icons.check : Icons.bookmark_add_outlined,
+                      ),
+                      label: Text(isSaved ? 'Saved' : 'Save Place'),
+                    ),
                   ),
                 ],
               ),

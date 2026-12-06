@@ -12,11 +12,20 @@
   3. `Category filtering and combined search with empty state work`
   4. `Destination Details opens and returns to Explore`
   5. `Bottom navigation and My Places preview routes work`
-- **Directly Executed Static Analysis (`flutter analyze`):** **No issues found** (`1.4s` on final PROMPT 04 code).
-- **Manual Emulator Verification (`emulator-5554`, PROMPT 04):**
-  - *Screenshot-supported (external screenshots shared during testing; not saved inside local repository):* App launched, all 8 destination cards and photos displayed, horizontal category scroll and all 5 category filters worked, case-insensitive search (`sigiriya`), combined filter (`Heritage` + `galle`), empty state (`Heritage` + `mirissa`), `Yala National Park`, `Gregory Lake`, and `Dambulla Cave Temple` details displayed, and offline Airplane-mode restart + `Yala National Park` details + catalogue photos worked.
-  - *User-confirmed manual results:* Remaining 5 destination details screens, back navigation, offline location search, offline category filtering, and restoring internet connection worked.
-- **Not Yet Implemented / Not Tested:** Cloud Firestore CRUD operations, Firebase Auth, and Firestore offline synchronization have **not** been tested yet.
+- **Directly Executed Static Analysis (`flutter analyze`):** **No issues found** (`45.9s` final PROMPT 05 run).
+- **Automated Widget Tests (`test/widget_test.dart`):** **8/8 passed** (`flutter test`, `6s`):
+  1. `Default Explore screen displays destination catalogue`
+  2. `Case-insensitive search filters destinations`
+  3. `Category filtering and combined search with empty state work`
+  4. `Destination Details opens and returns to Explore`
+  5. `My Places empty state and Travel Summary route work`
+  6. `AddEditPlaceScreen validates required fields`
+  7. `Adding, editing, toggling visited, and deleting a place work`
+  8. `Saving from Destination Details prevents duplicates`
+- **Manual Emulator Verification (`emulator-5554`, PROMPT 05 Milestones A–C):**
+  - *Screenshot-supported (external screenshots; not saved inside local repository):* `Save Place` button works, changes to `Saved`, and becomes disabled.
+  - *User-confirmed manual results:* Saved destination appears in `My Places`, required-field validation works, adding a custom place works, editing a place works, marking a place visited works (and persists across tab switching), and both canceling and confirming deletion work.
+- **Not Yet Implemented / Not Tested:** `TravelSummaryScreen` features, Cloud Firestore CRUD, Firebase Auth, and Firestore offline synchronization have **not** been tested yet (current saved places use temporary in-memory state).
 
 ## 2. Planned Unit Tests *(To Be Written During Implementation)*
 - **Models (`SavedPlace`, `Destination`):**

@@ -80,3 +80,12 @@
 - **Contributor Actions (Navod):**
   - Manually implemented `destination_details_screen.dart` and `explore_screen.dart`, ran `flutter analyze` (`2.1s`, no issues), and executed online + Airplane-mode offline manual testing on `emulator-5554`.
   - Replaced `test/widget_test.dart` with 5 catalogue/navigation tests (`5/5 passed`), ran final `flutter analyze` (`No issues found`), and reviewed documentation updates prior to commit approval.
+
+## 2026-12-06 — Personal Saved Places & State Management (PROMPT 05)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Checking `provider` compatibility (`6.1.5+1`), designing `SavedPlace`, `MyPlacesViewModel`, `AddEditPlaceScreen`, `MyPlacesScreen`, and `DestinationDetailsScreen` `Save Place` integration, and drafting `test/widget_test.dart` tests.
+  - Reviewing Milestones A–C and updating working documentation (`03`–`08`, `10`).
+- **Contributor Actions (Navod):**
+  - Installed `provider`, implemented Milestones A–C files, ran `flutter analyze` and `flutter test` at each milestone, and manually verified all `My Places`, form validation, CRUD, and `Save Place` flows on `emulator-5554`.
+  - Updated `test/widget_test.dart` (`8/8 passed`, `6s`), ran final `flutter analyze` (`No issues found`, `45.9s`), and approved commit & GitHub push.
