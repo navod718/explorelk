@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:explorelk/data/destinations_data.dart';
 import 'package:explorelk/main.dart';
+import 'package:explorelk/models/saved_place.dart';
 
 void main() {
   testWidgets('Default Explore screen displays destination catalogue', (
@@ -86,14 +87,51 @@ void main() {
     await tester.tap(find.text('Travel Summary'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Travel Summary\n(Foundation Placeholder)'),
-      findsOneWidget,
-    );
+    expect(find.text('Travel Progress'), findsOneWidget);
+    expect(find.text('0% completed'), findsOneWidget);
+    expect(find.text('Total Saved Places'), findsOneWidget);
+    expect(find.text('Visited Places'), findsOneWidget);
+    expect(find.text('Remaining Places'), findsOneWidget);
 
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Add Place'), findsOneWidget);
+  });
+
+  testWidgets('Travel Summary calculates total, visited, and remaining', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    // Save Sigiriya from Explore.
+    await tester.tap(find.text('Sigiriya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save Place'));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Go to My Places and add a visited place.
+    await tester.tap(find.text('My Places'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add Place'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'Ella Rock');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Ella');
+    await tester.ensureVisible(find.text('Visited'));
+    await tester.tap(find.text('Visited'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Save Place'));
+    await tester.tap(find.text('Save Place'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Travel Summary'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('50% completed (1 of 2 visited)'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
+    expect(find.text('1'), findsNWidgets(2));
   });
 
   testWidgets('AddEditPlaceScreen validates required fields', (
@@ -211,5 +249,50 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sigiriya'), findsOneWidget);
+  });
+
+  test('SavedPlace.toMap omits duplicate id and fromMap restores fields', () {
+    final now = DateTime(2026, 12, 7, 10, 30);
+    final place = SavedPlace(
+      id: 'place_1',
+      name: 'Sigiriya',
+      location: 'Matale',
+      category: 'Heritage',
+      notes: 'Ancient rock fortress',
+      isVisited: true,
+      sourceDestinationId: 'sigiriya',
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    final map = place.toMap();
+    expect(map.containsKey('id'), isFalse);
+
+    final restored = SavedPlace.fromMap(map, 'place_1');
+    expect(restored.id, 'place_1');
+    expect(restored.name, 'Sigiriya');
+    expect(restored.isVisited, isTrue);
+    expect(restored.sourceDestinationId, 'sigiriya');
+  });
+
+  testWidgets('MyPlacesScreen displays error notice when offline auth fails', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MyApp(
+        initialError:
+            'Cloud sync unavailable. You can still browse destinations offline.',
+      ),
+    );
+
+    await tester.tap(find.text('My Places'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Cloud sync unavailable. You can still browse destinations offline.',
+      ),
+      findsOneWidget,
+    );
   });
 }
