@@ -24,7 +24,7 @@
 - Refined the five-screen structure: `Explore`, `My Places`, `Destination Details`, `Add/Edit Place` (unified form), and `Travel Summary`.
 - Evaluated the nature-inspired Material 3 colour palette for text contrast and accessibility.
 - Planned beginner-friendly lightweight MVVM + Provider + Repository architecture and `users/{uid}/places/{placeId}` Firestore schema with offline persistence.
-- Drafted `04_ui_ux_design.md`, `05_architecture.md`, `06_database_design.md`, and `08_testing.md`, and updated `02_project_proposal.md` and `03_requirements.md`.
+- Drafted `2635839_04_ui_ux_design.md`, `2635839_05_architecture.md`, `2635839_06_database_design.md`, and `2635839_08_testing.md`, and updated `2635839_02_project_proposal.md` and `2635839_03_requirements.md`.
 - **No application code, packages, or Firebase configuration were modified in this stage.**
 
 ## 2026-12-04 — Application Foundation Step 1: Material 3 Theme (PROMPT 03)
@@ -62,7 +62,7 @@
 ## 2026-12-04 — Destination Catalogue Step 3: Licensed Images & Asset Registration (PROMPT 04)
 - Contributor downloaded all 8 verified Wikimedia Commons images into `assets/images/` (~2.15 MB total) and verified image readability and dimensions (`960px` width).
 - Contributor registered `assets/images/` in `pubspec.yaml` (preserving existing dependencies/constraints and simplifying comments) and ran `flutter pub get` successfully.
-- Image attribution details recorded in `docs/11_image_attributions.md`.
+- Image attribution details recorded in `docs/2635839_11_image_attributions.md`.
 - Note: On-screen image rendering and offline catalogue browsing are not yet tested (UI implementation starts in Step 4).
 
 ## 2026-12-06 — Destination Catalogue Step 4: DestinationCard Widget (PROMPT 04)
@@ -83,3 +83,25 @@
 - **Note:** `TravelSummaryScreen` remains a temporary placeholder.
 - **Milestone D:** Contributor updated `test/widget_test.dart` with 8 automated tests covering Explore catalogue/filters/details, My Places empty state, Travel Summary route, Add/Edit validation, CRUD flows, and duplicate-save prevention.
 - **Final PROMPT 05 Verification:** `flutter test` passed (`8/8`, `6s`) and `flutter analyze` passed (`No issues found`, `45.9s`).
+
+## 2026-12-07 — Travel Summary, Android Release Permission & Firebase Prep (PROMPT 06)
+- Checked Firebase CLI (`15.38.1`) and FlutterFire CLI (`1.5.0`); `firebase.cmd login:list` reported no authorized Google account (`firebase login` required).
+- Implemented `lib/screens/travel_summary_screen.dart` displaying total saved places, visited places, remaining places, and `LinearProgressIndicator`.
+- Added `android.permission.INTERNET` to `android/app/src/main/AndroidManifest.xml` for release APK readiness.
+- Created `firestore.rules` restricting `users/{userId}/places/{placeId}` to `request.auth != null && request.auth.uid == userId` and denying all other access.
+- Updated `test/widget_test.dart` for `TravelSummaryScreen`; verified `flutter analyze` (`No issues found`, `55.7s`) and `flutter test` (`9/9 All tests passed!`).
+- Attempted `firebase.cmd projects:create explorelk-travel-lk --display-name "ExploreLK"`; failed with `Callers must accept Terms of Service` (`firebase-debug.log` inspected and removed).
+- Created `lib/repositories/saved_place_repository.dart` (`SavedPlaceRepository` + `InMemorySavedPlaceRepository`) and updated `MyPlacesViewModel` for non-blocking repository calls and error handling; re-verified `flutter analyze` (`No issues found`, `1.6s`) and `flutter test` (`9/9 All tests passed!`).
+- Diagnosed Android emulator crash (`ColorBufferGl:421` / `DisplaySurfaceGlContextHelper` on dual-GPU host) and booted `emulator-5554` cleanly using `-gpu swiftshader -no-window -no-snapshot-load`; verified `flutter run -d emulator-5554` (`assembleDebug` 39.7s, APK install 2,517ms, clean launch).
+- Added Firebase packages (`firebase_core: ^5.2.0`, `firebase_auth: ^7.1.0`, `cloud_firestore: ^7.2.0`) and created `lib/services/firebase_service.dart` + `lib/repositories/firestore_saved_place_repository.dart` ready for `flutterfire configure` once the Firebase project is created.
+- Renamed coursework documentation files in `docs/` with the `2635839_` student ID prefix.
+- Added `kotlin.incremental=false` to `android/gradle.properties` to resolve Kotlin incremental cache lock; built fallback release APK (`flutter build apk --release`, `114.7s`, `50.9MB`), copied to `2635839_ExploreLK.apk`, and verified release install & launch on `emulator-5554`.
+- Identified `ExploreLK` Firebase project (`explorelk-3542f`), re-ran `flutterfire configure` for `explorelk-3542f` (replacing earlier `flutter-coursework-293a8` config), deployed `firestore.rules` to `explorelk-3542f`, and wired `FirebaseService` + `FirestoreSavedPlaceRepository` in `lib/main.dart`.
+- Fixed error notice card contrast in `lib/screens/my_places_screen.dart` (`tertiary`/`onTertiary`) and added 2 unit/widget tests in `test/widget_test.dart`; verified `flutter analyze` (`No issues found`, `3.0s`) and `flutter test` (`11/11 All tests passed!`).
+- Tested on `emulator-5554`: `FirebaseApp` initialized, while `signInAnonymously()` returned `admin-restricted-operation` because Anonymous sign-in is not yet enabled on `explorelk-3542f`.
+
+## 2026-12-08 — Live Firebase Verification & Final Release APK (PROMPT 06)
+- Contributor enabled Anonymous Authentication on `explorelk-3542f`.
+- Built final release APK (`flutter build apk --release`, `49.1s`, `51.5 MB`) and saved submission copy to `D:\Esoft-work\explorelk\2635839_ExploreLK.apk`.
+- Verified live Anonymous Auth (`firebase.cmd auth:export`: 1 user created), Firestore CRUD (`Save Place`, `Add Place`, `Edit Place`, `Visited` toggle, `Delete` with confirmation), restart persistence across `am force-stop`, `Travel Summary` counts (`100% completed`), and Airplane-mode offline add + reconnect sync on `emulator-5554`.
+- Added `*.apk` to `.gitignore` so binary APKs are excluded from Git commits.

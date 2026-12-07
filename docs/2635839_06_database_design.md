@@ -1,6 +1,6 @@
 # 06 — Database & Offline Data-Flow Design (Working Notes)
 
-> **Status:** Proposed database and offline persistence plan for student review (**not yet implemented**).
+> **Status:** Implemented and verified on Firebase project `explorelk-3542f` (`users/{uid}/places/{placeId}` with Firestore offline persistence, deployed `firestore.rules`, and `SavedPlace.toMap()` omitting duplicate `id`).
 
 ## 1. Two Data Sources
 1. **Destination Catalogue (Local / Offline-First):**

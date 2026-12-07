@@ -1,6 +1,6 @@
 # 04 — UI/UX Design (Working Notes)
 
-> **Status:** Theme, 2-tab `HomeShell`, `DestinationCard`, `ExploreScreen`, `DestinationDetailsScreen` (with `Save Place`), `MyPlacesScreen`, `AddEditPlaceScreen`, and 8 licensed local images (`assets/images/`) are implemented; **`TravelSummaryScreen` remains a temporary placeholder**.
+> **Status:** All five functional screens (`ExploreScreen`, `DestinationDetailsScreen`, `MyPlacesScreen`, `AddEditPlaceScreen`, `TravelSummaryScreen`), `HomeShell`, `AppTheme`, `DestinationCard`, and 8 licensed local images (`assets/images/`) are implemented.
 
 ## 1. Visual Style & Theme
 - **Design System:** Material 3, Light Theme only.

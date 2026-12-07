@@ -1,6 +1,6 @@
 # 03 — Requirements (Working Notes)
 
-> **Status:** Working requirements for student review (**FR1–FR4 implemented in-memory**; **FR5–FR6 and Firestore persistence proposed — not yet implemented**; subject to lecturer confirmation).
+> **Status:** Working requirements (**FR1, FR2, FR4, FR5, and FR6 Cloud Firestore persistence/sync implemented & verified**; **FR3 visit-status filter tabs and Travel Summary category breakdown omitted to keep scope minimal**; lecturer confirmation items preserved below).
 
 ## 1. Functional Requirements
 

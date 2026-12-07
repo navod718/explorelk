@@ -61,7 +61,7 @@
   - Manually created `lib/models/destination.dart` and verified with `flutter analyze` (`No issues found`, `1.3s`).
 
 ## 2026-12-04 — Destination Catalogue Step 2 & Step 3 Prep (PROMPT 04)
-- **Tools:** ChatGPT (shortened catalogue descriptions/location labels); Google Antigravity IDE AI Assistant (verifying tourism facts, querying Wikimedia Commons API/web for CC-licensed image metadata, creating `docs/11_image_attributions.md`).
+- **Tools:** ChatGPT (shortened catalogue descriptions/location labels); Google Antigravity IDE AI Assistant (verifying tourism facts, querying Wikimedia Commons API/web for CC-licensed image metadata, creating `docs/2635839_11_image_attributions.md`).
 - **Contributor Actions (Navod):**
   - Manually created `lib/data/destinations_data.dart` and verified with `flutter analyze` (`No issues found`, `1.3s`).
   - Downloaded all 8 verified images into `assets/images/`, verified dimensions/readability, registered `assets/images/` in `pubspec.yaml`, and ran `flutter pub get`.
@@ -89,3 +89,16 @@
 - **Contributor Actions (Navod):**
   - Installed `provider`, implemented Milestones A–C files, ran `flutter analyze` and `flutter test` at each milestone, and manually verified all `My Places`, form validation, CRUD, and `Save Place` flows on `emulator-5554`.
   - Updated `test/widget_test.dart` (`8/8 passed`, `6s`), ran final `flutter analyze` (`No issues found`, `45.9s`), and approved commit & GitHub push.
+
+## 2026-12-07 — Travel Summary & Firebase Prep (PROMPT 06)
+- **Tool:** Google Antigravity IDE AI Assistant
+- **Activities Assisted:**
+  - Verified CLI status (`firebase.cmd 15.38.1`, `flutterfire.bat 1.5.0`), implemented `TravelSummaryScreen`, added `INTERNET` permission to `AndroidManifest.xml`, created and deployed `firestore.rules` (`explorelk-3542f`), configured FlutterFire (`explorelk-3542f`), implemented `SavedPlaceRepository`, `FirestoreSavedPlaceRepository`, and `FirebaseService`, fixed error banner contrast, updated `test/widget_test.dart` (`11/11 passed`), resolved `emulator-5554` / Kotlin cache issues, built `2635839_ExploreLK.apk`, verified live Anonymous Auth + Firestore CRUD + restart + Airplane-mode offline sync on `emulator-5554`, and prefixed `docs/` files with `2635839_`.
+- **Contributor Actions (Navod):**
+  - Created `ExploreLK` (`explorelk-3542f`) on Spark plan, enabled Anonymous Auth, created default Cloud Firestore database, and reviewed/authorized commits and GitHub upload.
+
+## Acknowledgement of Generative AI (GAI) Contribution
+*(Draft summary for coursework report transparency — student to review before final submission)*
+- **ChatGPT (Retrospective Planning):** Assisted in reviewing the CI6330 coursework brief, verifying the Travel/Tourism category, brainstorming concepts (selecting ExploreLK), and shortening destination descriptions/locations.
+- **Google Antigravity IDE AI Assistant (Development & Documentation Support):** Assisted with repository initialization guidance, UI/architecture/database working notes, code snippets and guided reviews (Steps 1–4 and PROMPT 05), Wikimedia Commons CC-licence verification, and direct implementation of `TravelSummaryScreen`, `firestore.rules`, manifest internet permission, and automated widget tests.
+- **Student / Contributor Role (Navod):** Created the private GitHub repository, resolved authentication, implemented core theme, navigation, destination catalogue, cards, `My Places`, `Add/Edit Place`, and `Save Place` screens manually during guided prompts, ran emulator verification, and reviewed/approved all commits.

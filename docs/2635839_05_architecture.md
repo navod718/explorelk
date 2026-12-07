@@ -1,6 +1,6 @@
 # 05 — Architecture Plan (Working Notes)
 
-> **Status:** `lib/theme/`, `lib/screens/` (except `TravelSummaryScreen` placeholder), `lib/models/` (`Destination`, `SavedPlace`), `lib/data/destinations_data.dart`, `lib/widgets/destination_card.dart`, and `lib/viewmodels/my_places_viewmodel.dart` (`Provider` `ChangeNotifier` with **temporary non-persistent in-memory list**) are implemented; **`services/` and `repositories/` (Firebase Auth / Cloud Firestore) are not yet implemented**.
+> **Status:** Complete lightweight MVVM + Repository architecture implemented (`lib/theme/`, `lib/screens/`, `lib/models/`, `lib/data/`, `lib/widgets/`, `lib/services/firebase_service.dart`, `lib/repositories/` with `InMemorySavedPlaceRepository` for tests and `FirestoreSavedPlaceRepository` for live Cloud Firestore, and `lib/viewmodels/my_places_viewmodel.dart`).
 
 ## 1. Architectural Pattern: Lightweight MVVM + Repository
 We avoid complex enterprise patterns (such as BLoC/Clean Architecture with dozens of boilerplate files) and use a simple, readable 4-part separation:
