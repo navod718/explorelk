@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "284852535581",
+    "project_id": "explorelk-3542f",
+    "storage_bucket": "explorelk-3542f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284852535581:android:2a2a63a792dda326f5a1f4",
+        "android_client_info": {
+          "package_name": "com.example.explorelk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADfBvZ1uDbrqd9l7CbohrsatiBE3Tr1Eg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
