@@ -42,7 +42,9 @@ class MyPlacesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final places = context.watch<MyPlacesViewModel>().places;
+    final viewModel = context.watch<MyPlacesViewModel>();
+    final places = viewModel.places;
+    final errorMessage = viewModel.errorMessage;
 
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -82,6 +84,32 @@ class MyPlacesScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          if (errorMessage != null) ...[
+            Card(
+              color: Theme.of(context).colorScheme.tertiary,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        errorMessage,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           Expanded(
             child: places.isEmpty
                 ? const Center(
