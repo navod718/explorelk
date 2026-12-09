@@ -7,7 +7,7 @@ A lightweight, offline-capable Android Sri Lankan travel bucket list built with 
 - Destination details with duplicate-safe saving to personal saved places
 - Create, read, update, and delete personal saved places with Cloud Firestore sync and offline persistence
 - Visited status tracking and travel progress summary
-- In-app image credits dialog (see `docs/2635839_11_image_attributions.md` for full licences and sources)
+- In-app image credits dialog (see `docs/image_credits.md` for full licences and sources)
 
 ## Prerequisites
 - Flutter SDK `3.50.0` (Dart `3.14.0`)

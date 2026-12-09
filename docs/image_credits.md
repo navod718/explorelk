@@ -1,4 +1,4 @@
-# 11 — Destination Image Attributions
+# Destination Image Credits
 
 > **Status:** All 8 image files restored in `assets/images/` (~2.15 MB total; 960px wide thumbnails, no crop or watermark modifications). Attribution is maintained here and in the in-app **Image Credits** dialog (`HomeScreen`).
 
