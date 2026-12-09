@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:explorelk/models/destination.dart';
+import 'package:explorelk/data/destinations.dart';
 
 class DestinationCard extends StatelessWidget {
   const DestinationCard({
@@ -13,7 +13,6 @@ class DestinationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return Card(
@@ -48,14 +47,6 @@ class DestinationCard extends StatelessWidget {
                     Text(
                       destination.location,
                       style: textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      destination.category,
-                      style: textTheme.labelMedium?.copyWith(
-                        color: colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
                     ),
                   ],
                 ),

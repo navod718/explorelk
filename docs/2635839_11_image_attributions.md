@@ -1,6 +1,6 @@
 # 11 — Destination Image Attributions
 
-> **Status:** All 8 image files downloaded and verified in `assets/images/` (~2.15 MB total; 960px wide thumbnails, no crop or watermark modifications). Attribution is maintained here for the repository; if a standalone APK is distributed, ensure these credits accompany the build (e.g., via an accompanying attribution file or an in-app credits note).
+> **Status:** All 8 image files restored in `assets/images/` (~2.15 MB total; 960px wide thumbnails, no crop or watermark modifications). Attribution is maintained here and in the in-app **Image Credits** dialog (`HomeScreen`).
 
 ## Tourism Information Sources
 - UNESCO World Heritage Centre (Sigiriya, Galle Fort, Sacred City of Kandy / Temple of the Tooth, Rangiri Dambulla Cave Temple): https://whc.unesco.org/
