@@ -1,0 +1,58 @@
+ExploreLK — Demonstration Video Narration Script
+Student: Navod | Student ID: 2635839 | Module: CI6330 Mobile Application Development
+Video File: submission\2635839_ExploreLK_Demo.mp4 (Duration: 03:53, 1080x2400)
+Instructions: Read cleanly at a steady pace alongside the video playback timestamps below.
+================================================================================
+
+[00:00 - 00:15] Explore Destination Catalogue
+"Hello, I am Navod, Student ID 2635839, demonstrating ExploreLK, my offline-capable
+Sri Lankan tourism application built with Flutter and Firebase. On launch, the Explore
+tab displays all eight curated Sri Lankan destinations with bundled photos and local
+descriptions, starting from Sigiriya down to Dambulla Cave Temple."
+
+[00:16 - 00:44] Search and Category Filtering
+"Next, I search for 'sigiriya', which filters the list immediately in a
+case-insensitive manner. Clearing the search restores the full list. Tapping the
+Heritage chip filters to Sigiriya and Galle Fort, Culture shows Temple of the Tooth
+and Dambulla Cave Temple, and All restores the full catalogue."
+
+[00:45 - 01:01] Destination Details & Save Place
+"Opening Sigiriya displays the Destination Details screen with its photograph, category
+badge, location, and description. Tapping Save Place saves the destination to Firebase
+Firestore, shows the confirmation snackbar, and updates the button to disabled 'Saved'
+so the same catalogue item cannot be saved twice."
+
+[01:02 - 01:46] My Places, Validation & Adding a Custom Place
+"Switching to the My Places tab shows Sigiriya persisted under my anonymous user
+account. Tapping Add Place opens the form. Tapping Save Place while empty triggers
+inline required-field validation for Place Name and Location. Entering 'Ella Rock',
+location 'Badulla', selecting the 'Nature' category, adding a short note, and tapping
+Save Place immediately adds the custom entry to My Places."
+
+[01:47 - 02:13] Edit Place, Mark Visited & Travel Summary
+"Tapping Edit opens the pre-populated form for Ella Rock. I update the notes, check the
+Visited checkbox, and save to display the 'Place updated' message. Opening Travel Summary
+then calculates live progress directly from saved state: 50% completed, 1 of 2 visited,
+with 2 total, 1 visited, and 1 remaining."
+
+[02:14 - 02:32] Delete Saved Place
+"Returning to My Places, tapping the Delete icon displays a confirmation dialog.
+Confirming Delete removes Ella Rock and displays 'Place deleted'."
+
+[02:33 - 02:48] Offline Destination Browsing
+"To test offline support, Airplane Mode is enabled in the top status bar. Returning to
+Explore and opening Nine Arch Bridge shows that browsing and full destination photos
+work reliably without any network connection."
+
+[02:49 - 03:28] Offline Saved-Place Functionality & Offline Restart
+"Staying in Airplane Mode, I switch to My Places and add a new place named 'Adams Peak'
+in 'Ratnapura', marked as visited. Because writes are handled asynchronously with
+Firestore's local cache, 'Place added' appears immediately without hanging. Even after
+force-stopping and relaunching the app offline, both Sigiriya and Adams Peak remain
+accessible on My Places."
+
+[03:29 - 03:53] Reconnection & Final Verification
+"Finally, disabling Airplane Mode restores network connectivity so Firestore syncs
+the queued offline write to the cloud. After force-stopping and relaunching ExploreLK
+online, both Sigiriya and Adams Peak persist on My Places and Travel Summary reflects
+the updated progress. Thank you."
