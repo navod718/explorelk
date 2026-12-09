@@ -1,0 +1,36 @@
+ExploreLK — CI6330 Coursework 2 Presentation Speaker Notes
+Student: Navod | Student ID: 2635839 | Target Duration: 10 Minutes (~4 min Live Demo & Code Walkthrough)
+==============================================================================
+
+=== Slide 1 — ExploreLK (0:00 – 0:30 (30 sec)) ===
+Good morning/afternoon. My name is Navod, Student ID 2635839, and today I am presenting ExploreLK for CI6330 Mobile Application Development. Using the coursework ID calculation, 36 modulo 5 gives 1, which corresponds to the Travel and Tourism category. ExploreLK is an Android application built with Flutter, Dart, and Firebase that works as a simple offline-capable Sri Lankan travel guide and personal place tracker.
+
+=== Slide 2 — Project Overview (0:30 – 1:10 (40 sec)) ===
+When travelling around Sri Lanka — places like Ella, Yala, or Sigiriya — mobile signal is often weak or unavailable. To solve this, ExploreLK stores all 8 destination profiles and licensed photos locally inside the app so browsing always works offline. At the same time, travellers can save places, write short personal notes, and track what they have visited using Firebase Firestore. The target users are domestic and international visitors who want a fast, simple checklist without having to register an email or password.
+
+=== Slide 3 — Main Features (1:10 – 1:55 (45 sec)) ===
+ExploreLK has five dedicated screens arranged cleanly: two bottom tabs — Explore and My Places — and three pushed detail/form screens. On Explore, users search by name or district and filter by Heritage, Culture, Nature, Beach, or Wildlife. Tapping any card opens Destination Details, where Save Place disables itself once saved to avoid duplicates. My Places lets users check off visited places, add custom entries via the validated Add/Edit screen, delete with confirmation, and check overall percentage progress in Travel Summary.
+
+=== Slide 4 — Application Architecture (1:55 – 2:40 (45 sec)) ===
+To keep the codebase clean and easy to maintain, I used a lightweight MVVM structure with Provider and the Repository pattern. The screens only render state and forward button clicks to MyPlacesViewModel. MyPlacesViewModel does not talk to Firestore directly — it uses the SavedPlaceRepository interface. At runtime on Android, main.dart injects FirestoreSavedPlaceRepository, while automated widget tests inject InMemorySavedPlaceRepository so tests run fast and reliably offline.
+
+=== Slide 5 — Firebase Backend (2:40 – 3:25 (45 sec)) ===
+On the backend, ExploreLK connects to Firebase project explorelk-3542f. At launch, FirebaseService runs anonymous sign-in so every user gets a unique UID automatically. All saved places live under users/{uid}/places/{placeId}. As shown in the top snippet, our deployed Firestore security rules strictly check that request.auth is not null and request.auth.uid matches userId, denying everything else. Below it, FirestoreSavedPlaceRepository exposes watchPlaces using snapshots(), plus addPlace, updatePlace, and deletePlace.
+
+=== Slide 6 — Online and Offline (3:25 – 4:10 (45 sec)) ===
+Online and offline reliability is central to ExploreLK. Path A on the diagram shows the destination catalogue: all 8 destinations and photos are compiled into the app, so Explore never depends on the network. For personal saved places in Path B, Firestore's Android SDK caches data locally. One key detail we solved: Firestore's Future on add/update waits for server confirmation, which would stall a button if awaited offline. Instead, MyPlacesViewModel updates local state right away, notifies listeners, and dispatches the write with unawaited() and error handling. When connectivity returns, Firestore syncs automatically.
+
+=== Slide 7 — Libraries and Implementation (4:10 – 5:00 (50 sec)) ===
+ExploreLK avoids unnecessary third-party bloat — we only added Provider and the three official Firebase packages on top of Flutter's Material 3 setup. To keep UI markup clean, I built a reusable DestinationCard component in lib/widgets/destination_card.dart. It accepts a Destination object and an onTap callback, rendering an 80-by-80 rounded local image beside the destination name, location, and primary-colored category tag. On the bottom right, FirebaseService handles initialization and anonymous sign-in inside a try-catch block so auth issues never crash the app.
+
+=== Slide 8 — Live Demonstration & Code Walkthrough (5:00 – 9:00 (4 min 00 sec)) ===
+Now I will switch to the Android emulator and VS Code / IDE for a 4-minute live demonstration and code walkthrough:
+1. (0:45) On Explore, I will browse the 8 Sri Lankan destinations, search 'sigiriya', filter by 'Heritage', and show the empty-state message.
+2. (0:30) I will open Sigiriya Details and tap Save Place, then reopen it to show duplicate prevention ('Saved').
+3. (0:50) In My Places, I will add a custom place (showing required-field validation first), edit it to toggle Visited, and demonstrate Delete with confirmation.
+4. (0:25) I will open Travel Summary to show the live progress bar and Saved/Visited/Remaining counts.
+5. (0:45) I will toggle Airplane Mode, add a place offline ('Place added'), restore connectivity, and restart the app to verify Firestore offline sync.
+6. (0:45) Finally, I will briefly walk through main.dart, my_places_viewmodel.dart, firestore_saved_place_repository.dart, and firestore.rules.
+
+=== Slide 9 — Testing and Conclusion (9:00 – 10:00 (1 min 00 sec)) ===
+To wrap up, all 11 automated tests pass using the in-memory repository, and flutter analyze reports zero issues. The 51.5 MB release APK — 2635839_ExploreLK.apk — was tested live on Android including offline Airplane Mode persistence. Honest limitations include Anonymous Auth tying data to a device install, last-write-wins sync, and the fact that Firestore rules were verified by rule inspection and deployment rather than a separate second-user runtime probe. All code and documentation are tracked in 14 commits on GitHub at navod718/explorelk. Thank you — I am ready for any questions.
